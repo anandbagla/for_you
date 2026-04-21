@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nandini — In Full Bloom</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Tenor+Sans&family=Italiana&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM — PINK LUXURY + WHITE LILY
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --pink-50: #FFF0F3;
+  --pink-100: #FFE0E8;
+  --pink-200: #FFC2D4;
+  --pink-300: #FF9FB8;
+  --pink-400: #FF7096;
+  --pink-500: #E84B78;
+  --pink-600: #C7345E;
+  --pink-deep: #8B1A3A;
+  --blush: #F8E8EC;
+  --pearl: #FFFBFD;
+  --lily-white: #FEFCFA;
+  --gold: #C9A96E;
+  --gold-light: #DFC89A;
+  --sage: #8A9A7B;
+  --ink: #2A1F24;
+  --ink-soft: #5C4550;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; scroll-snap-type: y proximity; }
+
+body {
+  background: var(--pearl);
+  color: var(--ink);
+  font-family: 'Tenor Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--pink-200); color: var(--pink-deep); }
+
+/* ═══════════════════════ NAVIGATION ═══════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 3rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(0px);
+}
+
+nav.scrolled {
+  background: rgba(255, 251, 253, 0.88);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid rgba(255, 112, 150, 0.1);
+  box-shadow: 0 4px 30px rgba(139, 26, 58, 0.04);
+}
+
+.nav-logo {
+  font-family: 'Italiana', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--pink-500);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.nav-logo:hover { opacity: 0.7; }
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--pink-400);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover { color: var(--pink-500); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--pink-500); }
+.nav-links a.active::after { width: 100%; }
+
+/* Mobile nav */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 1.5px;
+  background: var(--pink-500);
+  transition: all 0.3s;
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 31, 36, 0.3);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.nav-overlay.active { opacity: 1; pointer-events: all; }
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background: var(--pearl);
+    flex-direction: column;
+    padding: 5rem 2.5rem;
+    gap: 2rem;
+    transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.06);
+    z-index: 999;
+  }
+  .nav-links.open { right: 0; }
+  .nav-links a { font-size: 0.8rem; }
+}
+
+/* ═══════════════════════ FLOATING PETALS ═══════════════════════ */
+.petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 997;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  border-radius: 50% 50% 50% 0;
+  opacity: 0;
+  animation: petalDrift linear infinite;
+  filter: blur(0.4px);
+}
+
+@keyframes petalDrift {
+  0% { opacity: 0; transform: translateY(-5vh) rotate(0deg) translateX(0); }
+  8% { opacity: 0.5; }
+  85% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(108vh) rotate(540deg) translateX(70px); }
+}
+
+/* ═══════════════════════ NOISE OVERLAY ═══════════════════════ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 996;
+}
+
+/* ═══════════════════════ PAGE SECTIONS ═══════════════════════ */
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* ═══════════════════════ 
+   PAGE 1 — HERO 
+   ═══════════════════════ */
+#home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 194, 212, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 159, 184, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, var(--pink-50) 0%, var(--pearl) 70%);
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.hero-eyebrow {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: clamp(0.6rem, 1vw, 0.75rem);
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--pink-400);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: riseIn 1s ease 0.4s forwards;
+}
+
+.hero-title {
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+  font-size: clamp(3.8rem, 11vw, 9rem);
+  line-height: 0.92;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  animation: riseIn 1.2s ease 0.7s forwards;
+}
+
+.hero-title .accent {
+  color: var(--pink-500);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  opacity: 0;
+  animation: riseIn 1s ease 1s forwards;
+}
+
+.hero-ornament .line {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-ornament .diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--pink-400);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+  opacity: 0;
+  animation: riseIn 1s ease 1.2s forwards;
+}
+
+.hero-cta {
+  margin-top: 3rem;
+  opacity: 0;
+  animation: riseIn 1s ease 1.5s forwards;
+}
+
+.hero-cta a {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pink-500);
+  border: 1px solid var(--pink-300);
+  padding: 1rem 2.8rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.hero-cta a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pink-500);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cta a:hover { color: white; border-color: var(--pink-500); }
+.hero-cta a:hover::before { transform: translateY(0); }
+.hero-cta a span { position: relative; z-index: 1; }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0;
+  animation: riseIn 1s ease 2s forwards;
+}
+
+.scroll-indicator span {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink-300);
+}
+
+.scroll-indicator .scroll-line {
+  width: 1px;
+  height: 35px;
+  background: linear-gradient(to bottom, var(--pink-300), transparent);
+  animation: pulse 2s ease infinite;
+}
+
+/* ═══════════════════════ 
+   PAGE 2 — WHITE LILIES 
+   ═══════════════════════ */
+#lilies {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 240, 243, 0.6) 0%, transparent 50%),
+    linear-gradient(180deg, var(--pearl) 0%, var(--lily-white) 50%, var(--pearl) 100%);
+}
+
+.lilies-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1100px;
+  width: 100%;
+  padding: 6rem 3rem;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .lilies-layout { grid-template-columns: 1fr; padding: 6rem 1.5rem; gap: 2.5rem; }
+}
+
+.lilies-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+}
+
+.lily-svg-container {
+  position: relative;
+  z-index: 2;
+  animation: lilyFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 50px rgba(139, 26, 58, 0.08));
+}
+
+.lily-ring {
+  position: absolute;
+  border: 1px solid var(--pink-200);
+  border-radius: 50%;
+  animation: ringPulse 4s ease-in-out infinite;
+}
+
+.lily-ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 0s; }
+.lily-ring:nth-child(3) { width: 280px; height: 280px; animation-delay: 0.8s; border-color: var(--pink-100); }
+.lily-ring:nth-child(4) { width: 360px; height: 360px; animation-delay: 1.6s; border-color: rgba(255,194,212,0.3); }
+
+.lilies-text { max-width: 450px; }
+
+.lilies-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.lilies-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.lilies-title .pink { color: var(--pink-500); }
+
+.lilies-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+}
+
+.lily-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lily-fact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 240, 243, 0.5);
+  border-left: 2px solid var(--pink-300);
+  transition: all 0.3s ease;
+}
+
+.lily-fact:hover { background: rgba(255, 224, 232, 0.6); transform: translateX(4px); }
+
+.lily-fact-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink-500);
+  min-width: 85px;
+}
+
+.lily-fact-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════ 
+   PAGE 3 — BOUQUET 
+   ═══════════════════════ */
+#bouquet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255, 159, 184, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 194, 212, 0.14) 0%, transparent 40%),
+    var(--pearl);
+}
+
+.bouquet-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.bouquet-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.bouquet-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: var(--ink);
+}
+
+.bouquet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 920px;
+  width: 100%;
+}
+
+.bouquet-card {
+  background: var(--lily-white);
+  border: 1px solid rgba(255, 194, 212, 0.2);
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bouquet-card.visible { opacity: 1; transform: translateY(0); }
+
+.bouquet-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pink-400), transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+
+.bouquet-card:hover::after { transform: scaleX(1); }
+.bouquet-card:hover { box-shadow: 0 15px 50px rgba(232, 75, 120, 0.07); }
+
+.card-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bouquet-card:hover .card-emoji { transform: scale(1.12) rotate(-4deg); }
+
+.card-name {
+  font-family: 'Italiana', serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.card-meaning {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink-400);
+  margin-bottom: 0.8rem;
+}
+
+.card-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════ 
+   PAGE 4 — BLOOM INTERACTIVE 
+   ═══════════════════════ */
+#bloom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 224, 232, 0.35) 0%, transparent 60%),
+    var(--pearl);
+}
+
+.bloom-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.bloom-subtitle {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.bloom-subtitle .pink-cursive {
+  color: var(--pink-500);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+.bloom-canvas {
+  width: 280px;
+  height: 280px;
+  position: relative;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.bloom-petal {
+  position: absolute;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  opacity: 0;
+  transition: all 1.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bloom-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 26px; height: 26px;
+  background: radial-gradient(circle, var(--gold-light) 30%, var(--pink-400) 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s;
+  box-shadow: 0 0 25px rgba(232, 75, 120, 0.25);
+}
+
+.bloom-canvas.bloomed .bloom-center { transform: translate(-50%, -50%) scale(1); }
+.bloom-canvas.bloomed .bloom-petal { opacity: 0.8; }
+
+.bloom-btn {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid var(--pink-300);
+  color: var(--pink-500);
+  padding: 0.85rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bloom-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-btn:hover { color: white; border-color: var(--pink-500); }
+.bloom-btn:hover::before { transform: translateY(0); }
+.bloom-btn span { position: relative; z-index: 1; }
+
+/* ═══════════════════════ 
+   PAGE 5 — MESSAGE 
+   ═══════════════════════ */
+#message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 194, 212, 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, var(--pearl), var(--pink-50), var(--pearl));
+}
+
+.message-container {
+  max-width: 620px;
+  text-align: center;
+  position: relative;
+}
+
+.message-container::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14rem;
+  position: absolute;
+  top: -5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 112, 150, 0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.message-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.message-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+.message-body.visible { opacity: 1; transform: translateY(0); }
+
+.message-body .highlight {
+  color: var(--pink-500);
+  font-weight: 500;
+}
+
+.message-body .italic {
+  font-style: italic;
+  color: var(--pink-deep);
+}
+
+.heart-pulse {
+  display: inline-block;
+  color: var(--pink-400);
+  animation: heartBeat 2s ease infinite;
+  font-size: 1.2em;
+}
+
+.message-sign {
+  margin-top: 3rem;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: all 1s ease 0.4s;
+}
+
+.message-sign.visible { opacity: 1; }
+
+.message-sign-line {
+  width: 40px;
+  height: 1px;
+  background: var(--pink-300);
+  margin: 0 auto 1rem;
+}
+
+.message-sign-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--pink-400);
+}
+
+/* ═══════════════════════ FOOTER ═══════════════════════ */
+.site-footer {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--ink);
+  color: var(--pink-100);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pink-400), transparent);
+}
+
+.footer-title {
+  font-family: 'Italiana', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--pink-200);
+}
+
+.footer-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  color: var(--pink-100);
+}
+
+/* ═══════════════════════ ANIMATIONS ═══════════════════════ */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lilyFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.06); opacity: 0.2; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.18); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+}
+
+/* ═══════════════════════ REVEAL SYSTEM ═══════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.25s; }
+.reveal-delay-3 { transition-delay: 0.4s; }
+
+/* ═══════════════════════ LILY SVG ═══════════════════════ */
+.lily-svg {
+  width: 160px;
+  height: 160px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PETALS ═══════════ -->
+<div class="petals-container" id="petals"></div>
+<div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">In Full Bloom</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#lilies">White Lilies</a></li>
+    <li><a href="#bouquet">Bouquet</a></li>
+    <li><a href="#bloom">Bloom</a></li>
+    <li><a href="#message">For Nandini</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════ PAGE 1 — HERO ═══════════ -->
+<section class="page" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Flower Day · April 2026 · For Nandini</p>
+    <h1 class="hero-title">
+      Nandini,<br>
+      <span class="accent">this is for You</span>
+    </h1>
+    <div class="hero-ornament">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line"></div>
+    </div>
+    <p class="hero-subtitle">A digital garden made just for you, Nandini — because your taste is impeccable, and your favourite colour deserves its own world.</p>
+    <div class="hero-cta">
+      <a href="#lilies"><span>Enter the Garden</span></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ PAGE 2 — WHITE LILIES ═══════════ -->
+<section class="page" id="lilies">
+  <div class="lilies-layout">
+    <div class="lilies-visual reveal">
+      <div class="lily-svg-container">
+        <!-- Elegant SVG White Lily -->
+        <svg class="lily-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lilyGrad" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#fff9f0"/>
+              <stop offset="80%" stop-color="#fff0f3"/>
+              <stop offset="100%" stop-color="#ffe0e8"/>
+            </radialGradient>
+            <radialGradient id="centerGrad" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#C9A96E"/>
+              <stop offset="100%" stop-color="#E84B78"/>
+            </radialGradient>
+            <filter id="lilyGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Petals -->
+          <g filter="url(#lilyGlow)" opacity="0.92">
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(0, 100, 100)"/>
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(60, 100, 100)"/>
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(120, 100, 100)"/>
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(180, 100, 100)"/>
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(240, 100, 100)"/>
+            <ellipse cx="100" cy="55" rx="22" ry="48" fill="url(#lilyGrad)" stroke="#ffc2d4" stroke-width="0.5" transform="rotate(300, 100, 100)"/>
+          </g>
+          <!-- Center -->
+          <circle cx="100" cy="100" r="12" fill="url(#centerGrad)" opacity="0.9"/>
+          <!-- Stamens -->
+          <g stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round" opacity="0.7">
+            <line x1="100" y1="88" x2="100" y2="76"/>
+            <line x1="108" y1="90" x2="114" y2="79"/>
+            <line x1="92" y1="90" x2="86" y2="79"/>
+            <circle cx="100" cy="74" r="2" fill="#C9A96E"/>
+            <circle cx="115" cy="77" r="2" fill="#C9A96E"/>
+            <circle cx="85" cy="77" r="2" fill="#C9A96E"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lily-ring"></div>
+      <div class="lily-ring"></div>
+      <div class="lily-ring"></div>
+    </div>
+    <div class="lilies-text">
+      <p class="lilies-label reveal">Nandini's Favourite</p>
+      <h2 class="lilies-title reveal reveal-delay-1">The <span class="pink">White Lily</span></h2>
+      <p class="lilies-body reveal reveal-delay-2">
+        Symbol of devotion, purity, and refined beauty. White lilies have graced the most storied gardens and the most discerning vases across centuries — fitting for Nandini, whose creative eye misses nothing.
+      </p>
+      <div class="lily-facts reveal reveal-delay-3">
+        <div class="lily-fact">
+          <span class="lily-fact-label">Symbolism</span>
+          <span class="lily-fact-value">Devotion & Purity</span>
+        </div>
+        <div class="lily-fact">
+          <span class="lily-fact-label">Language</span>
+          <span class="lily-fact-value">"My love is pure and true"</span>
+        </div>
+        <div class="lily-fact">
+          <span class="lily-fact-label">Energy</span>
+          <span class="lily-fact-value">Luxury, grace & quiet confidence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PAGE 3 — BOUQUET ═══════════ -->
+<section class="page" id="bouquet">
+  <div class="bouquet-header">
+    <p class="bouquet-label reveal">Hand-Picked for Nandini</p>
+    <h2 class="bouquet-title reveal reveal-delay-1">Your Curated Bouquet</h2>
+  </div>
+  <div class="bouquet-grid">
+    <div class="bouquet-card" data-delay="0">
+      <span class="card-emoji">🤍</span>
+      <h3 class="card-name">White Lily</h3>
+      <span class="card-meaning">Pure Devotion</span>
+      <p class="card-note">The centrepiece — because no bouquet for you would be complete without one.</p>
+    </div>
+    <div class="bouquet-card" data-delay="120">
+      <span class="card-emoji">🌷</span>
+      <h3 class="card-name">Pink Tulip</h3>
+      <span class="card-meaning">Caring & Affection</span>
+      <p class="card-note">Soft, elegant, and always in style — your spirit flower.</p>
+    </div>
+    <div class="bouquet-card" data-delay="240">
+      <span class="card-emoji">🌸</span>
+      <h3 class="card-name">Cherry Blossom</h3>
+      <span class="card-meaning">Gentle Beauty</span>
+      <p class="card-note">Fleeting and precious — a reminder to savour this moment.</p>
+    </div>
+    <div class="bouquet-card" data-delay="360">
+      <span class="card-emoji">🩷</span>
+      <h3 class="card-name">Peony</h3>
+      <span class="card-meaning">Prosperity & Romance</span>
+      <p class="card-note">Lush, generous, and always the showstopper — just like your creative vision.</p>
+    </div>
+    <div class="bouquet-card" data-delay="480">
+      <span class="card-emoji">🌹</span>
+      <h3 class="card-name">Garden Rose</h3>
+      <span class="card-meaning">Timeless Admiration</span>
+      <p class="card-note">Classic, layered, and endlessly captivating — curated luxury in every petal.</p>
+    </div>
+    <div class="bouquet-card" data-delay="600">
+      <span class="card-emoji">🪻</span>
+      <h3 class="card-name">Lavender</h3>
+      <span class="card-meaning">Serenity & Devotion</span>
+      <p class="card-note">For the calm you bring to creative chaos — grace under every deadline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PAGE 4 — BLOOM ═══════════ -->
+<section class="page" id="bloom">
+  <span class="bloom-label reveal">Interactive</span>
+  <h2 class="bloom-subtitle reveal reveal-delay-1">A Flower That Blooms<br><span class="pink-cursive">Just for Nandini</span></h2>
+  <div class="bloom-canvas" id="bloomCanvas">
+    <div class="bloom-center"></div>
+  </div>
+  <button class="bloom-btn" id="bloomBtn" onclick="triggerBloom()">
+    <span>Make It Bloom</span>
+  </button>
+</section>
+
+<!-- ═══════════ PAGE 5 — MESSAGE ═══════════ -->
+<section class="page" id="message">
+  <div class="message-container">
+    <p class="message-label reveal">A Note for Nandini</p>
+    <p class="message-body" id="msgBody">
+      <span class="highlight">Nandini,</span><br><br>
+      You don't just <span class="highlight">create</span> luxury — you <span class="italic">are</span> luxury. The way you see beauty where others see blank space. The way every detail, every texture, every mood board carries your unmistakable fingerprint.<br><br>
+      Today, on Flower Day, I wanted you to know: the world is more beautiful because <span class="highlight">you're</span> in it.<br><br>
+      Here's a garden of pixels, wrapped in your favourite pink and your beloved white lilies — because someone as extraordinary as you deserves flowers that never wilt.
+      <span class="heart-pulse"> ♥</span>
+    </p>
+    <div class="message-sign" id="msgSign">
+      <div class="message-sign-line"></div>
+      <p class="message-sign-text">With love & admiration — Anand</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="site-footer">
+  <p class="footer-title">For Nandini, From Anand</p>
+  <p class="footer-sub">Handcrafted with love · Flower Day · April 2026</p>
+</footer>
+
+<script>
+/* ═══════════ NAV ═══════════ */
+const nav = document.getElementById('mainNav');
+const allNavLinks = document.querySelectorAll('.nav-links a');
+const allSections = document.querySelectorAll('.page');
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('navOverlay').classList.toggle('active');
+}
+
+allNavLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('navOverlay').classList.remove('active');
+  });
+});
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 60);
+
+  let current = '';
+  allSections.forEach(sec => {
+    if (y >= sec.offsetTop - 150) current = sec.id;
+  });
+  allNavLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ═══════════ PETALS ═══════════ */
+const petalColors = ['#FFC2D4','#FF9FB8','#FFE0E8','#f8d0dc','#FFB6C9','#fff0f3','#ffffff'];
+const petalContainer = document.getElementById('petals');
+
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.classList.add('petal');
+  const c = petalColors[Math.floor(Math.random() * petalColors.length)];
+  const left = Math.random() * 100;
+  const size = 6 + Math.random() * 12;
+  const dur = 10 + Math.random() * 14;
+  const delay = Math.random() * 4;
+  p.style.cssText = `left:${left}%;width:${size}px;height:${size*1.3}px;background:${c};animation-duration:${dur}s;animation-delay:${delay}s;`;
+  petalContainer.appendChild(p);
+  setTimeout(() => p.remove(), (dur + delay) * 1000);
+}
+
+setInterval(spawnPetal, 1500);
+for (let i = 0; i < 5; i++) setTimeout(spawnPetal, i * 350);
+
+/* ═══════════ SCROLL REVEAL ═══════════ */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .message-body, .message-sign').forEach(el => revealObs.observe(el));
+
+const cardObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.delay) || 0);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.bouquet-card').forEach(el => cardObs.observe(el));
+
+/* ═══════════ BLOOM ═══════════ */
+const bloomCanvas = document.getElementById('bloomCanvas');
+let bloomed = false;
+
+(function createBloomPetals() {
+  const layers = [
+    { count: 8, radius: 65, size: [30, 48], color: '#FFC2D4' },
+    { count: 7, radius: 42, size: [24, 40], color: '#FF9FB8' },
+    { count: 5, radius: 24, size: [18, 32], color: '#FFE0E8' },
+  ];
+  layers.forEach((layer, li) => {
+    for (let i = 0; i < layer.count; i++) {
+      const angle = (360 / layer.count) * i - 90;
+      const p = document.createElement('div');
+      p.classList.add('bloom-petal');
+      p.style.width = layer.size[0] + 'px';
+      p.style.height = layer.size[1] + 'px';
+      p.style.background = layer.color;
+      p.style.left = '50%';
+      p.style.top = '50%';
+      p.style.marginLeft = -(layer.size[0] / 2) + 'px';
+      p.style.marginTop = -layer.size[1] + 'px';
+      p.style.transform = `rotate(${angle + 90}deg) translateY(0px)`;
+      p.style.transitionDelay = (li * 0.22 + i * 0.06) + 's';
+      p.dataset.angle = angle + 90;
+      p.dataset.radius = layer.radius;
+      bloomCanvas.appendChild(p);
+    }
+  });
+})();
+
+function triggerBloom() {
+  bloomed = !bloomed;
+  bloomCanvas.classList.toggle('bloomed', bloomed);
+  bloomCanvas.querySelectorAll('.bloom-petal').forEach(p => {
+    const a = parseFloat(p.dataset.angle);
+    const r = parseFloat(p.dataset.radius);
+    p.style.transform = bloomed
+      ? `rotate(${a}deg) translateY(-${r}px)`
+      : `rotate(${a}deg) translateY(0px)`;
+  });
+  document.querySelector('#bloomBtn span').textContent = bloomed ? 'Let It Rest' : 'Make It Bloom';
+}
+
+/* ═══════════ PARALLAX ═══════════ */
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 5;
+  const y = (e.clientY / window.innerHeight - 0.5) * 5;
+  const hero = document.querySelector('.hero-content');
+  if (hero) hero.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+</body>
+</html>
